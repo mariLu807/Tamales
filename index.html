@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>Tamales Gurmet Luisa y Mario | Pedidos</title>
+<meta name="theme-color" content="#146b3a" />
+<style>
+/* =========================================================
+   Tamales Gurmet – estilo mexicano moderno
+   Paleta: verde bandera, rojo mexicano, blanco crema
+   ========================================================= */
+
+:root {
+  --verde: #146b3a;
+  --verde-oscuro: #0e4d29;
+  --rojo: #ce1126;
+  --rojo-oscuro: #a30d1e;
+  --crema: #fdf6e9;
+  --crema-oscura: #f3e6cf;
+  --dorado: #d4a017;
+  --cafe: #6b4423;
+  --cafe-oscuro: #4a2e18;
+  --tierra: #b5651d;
+  --texto: #2b2118;
+  --sombra: rgba(43, 33, 24, 0.18);
+  --radio: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  padding-bottom: 96px; /* espacio para la barra flotante */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contenedor {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-oscuro) 100%);
+  color: #fff;
+  padding: 22px 16px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.encabezado__logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--crema);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  border: 3px solid var(--tierra);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.encabezado__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.encabezado__texto h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+}
+
+.encabezado__texto p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Banderitas tipo papel picado */
+.papel-picado {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 26px;
+  margin-top: 10px;
+}
+
+.papel-picado__tira {
+  display: flex;
+}
+
+.bandera {
+  width: 26px;
+  height: 22px;
+  margin: 0 3px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  position: relative;
+}
+
+.bandera::after {
+  content: "";
+  position: absolute;
+  inset: 3px 6px auto 6px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.bandera:nth-child(3n + 1) { background: var(--rojo); }
+.bandera:nth-child(3n + 2) { background: var(--crema); }
+.bandera:nth-child(3n + 3) { background: var(--verde); }
+
+/* ---------- Barra de información de servicio ---------- */
+
+.info-servicio {
+  background: var(--cafe);
+  color: var(--crema);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.info-servicio__item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.info-servicio__item strong {
+  color: #fff;
+}
+
+.info-servicio__icono {
+  font-size: 0.95rem;
+}
+
+/* ---------- Secciones ---------- */
+
+.seccion {
+  margin-top: 22px;
+}
+
+.seccion__titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  color: var(--verde-oscuro);
+  margin: 0 0 12px;
+}
+
+.seccion__subtitulo {
+  margin: -8px 0 12px;
+  font-size: 0.85rem;
+  color: var(--cafe);
+}
+
+.seccion__titulo .linea {
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rojo) 0 8px,
+    var(--dorado) 8px 16px
+  );
+  border-radius: 3px;
+}
+
+/* ---------- Tarjetas de tamales ---------- */
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: 0 4px 14px var(--sombra);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.tarjeta--activa {
+  border-color: var(--tierra);
+}
+
+.tarjeta:active {
+  transform: scale(0.98);
+}
+
+.tarjeta--especial {
+  grid-column: 1 / -1;
+}
+
+.tarjeta__badge {
+  margin-right: 4px;
+}
+
+.tarjeta__descripcion {
+  width: 100%;
+  margin-top: 10px;
+  border: 2px solid var(--crema-oscura);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  background: var(--crema);
+  color: var(--texto);
+  resize: vertical;
+}
+
+.tarjeta__descripcion:focus {
+  outline: none;
+  border-color: var(--tierra);
+}
+
+.tarjeta__img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--crema-oscura);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 2px dashed var(--verde);
+}
+
+.tarjeta__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta__nombre {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  min-height: 2.3em;
+}
+
+.tarjeta__precio {
+  color: var(--rojo);
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contador__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--verde);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.contador__btn--restar {
+  background: var(--rojo);
+}
+
+.contador__btn:active {
+  filter: brightness(0.9);
+}
+
+.contador__valor {
+  min-width: 22px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* ---------- Resumen del pedido ---------- */
+
+.resumen {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: 0 4px 14px var(--sombra);
+  padding: 14px 16px;
+}
+
+.resumen__vacio {
+  text-align: center;
+  color: #8a7a63;
+  padding: 12px 0;
+}
+
+.resumen__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--crema-oscura);
+  gap: 8px;
+}
+
+.resumen__item:last-child {
+  border-bottom: none;
+}
+
+.resumen__item-nombre {
+  font-weight: 600;
+  flex: 1;
+}
+
+.resumen__item-detalle {
+  color: #7a6b55;
+  font-size: 0.85rem;
+}
+
+.resumen__item-subtotal {
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  white-space: nowrap;
+}
+
+.resumen__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--dorado);
+  color: var(--rojo-oscuro);
+}
+
+/* ---------- Formulario pedido especial ---------- */
+
+.formulario {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: 0 4px 14px var(--sombra);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+}
+
+.campo input,
+.campo textarea {
+  border: 2px solid var(--crema-oscura);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--crema);
+  color: var(--texto);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--verde);
+}
+
+.campo-fila {
+  display: flex;
+  gap: 10px;
+}
+
+.campo-fila .campo {
+  flex: 1;
+}
+
+.formulario__nota {
+  font-size: 0.78rem;
+  color: #8a7a63;
+}
+
+/* ---------- Botón WhatsApp ---------- */
+
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+  margin-top: 18px;
+}
+
+.btn-whatsapp:active {
+  filter: brightness(0.95);
+}
+
+.btn-whatsapp svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ---------- Barra flotante inferior ---------- */
+
+.barra-flotante {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 -4px 14px var(--sombra);
+  z-index: 20;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+.barra-flotante--visible {
+  transform: translateY(0);
+}
+
+.barra-flotante__info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.barra-flotante__cantidad {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.barra-flotante__total {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.barra-flotante__btn {
+  background: var(--crema);
+  color: var(--rojo-oscuro);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------- Pie de página ---------- */
+
+.pie {
+  text-align: center;
+  padding: 28px 16px 16px;
+  color: #8a7a63;
+  font-size: 0.8rem;
+}
+
+.pie strong {
+  color: var(--verde-oscuro);
+}
+
+.pie__firma {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--dorado);
+}
+
+/* ---------- Utilidades ---------- */
+
+.oculto {
+  display: none !important;
+}
+
+@media (min-width: 420px) {
+  .menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 700px) {
+  .contenedor {
+    max-width: 720px;
+  }
+  .menu {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     ENCABEZADO — nombre y logo del negocio (editable)
+     Se usa el emoji 🫔 como ícono principal. Para reemplazarlo
+     por una foto real, cambia el contenido de #logo-negocio por
+     una etiqueta <img src="tu-logo.png" alt="Logo" />
+     ========================================================= -->
+<header class="encabezado">
+  <div class="encabezado__marca">
+    <div class="encabezado__logo" id="logo-negocio">🫔</div>
+    <div class="encabezado__texto">
+      <h1 id="nombre-negocio">Tamales Gurmet<br />Luisa y Mario</h1>
+      <p id="eslogan-negocio">Tamales tradicionales, sabor 100% casero</p>
+    </div>
+  </div>
+  <div class="papel-picado">
+    <div class="papel-picado__tira" id="tira-banderitas"></div>
+  </div>
+</header>
+
+<!-- =========================================================
+     BARRA DE INFORMACIÓN DE SERVICIO (editable)
+     ========================================================= -->
+<div class="info-servicio">
+  <div class="info-servicio__item">
+    <span class="info-servicio__icono">🚚</span>
+    <span><strong>Reparto:</strong> únicamente los viernes</span>
+  </div>
+  <div class="info-servicio__item">
+    <span class="info-servicio__icono">📍</span>
+    <span><strong>Dirección:</strong> <span id="direccion-negocio">Calle Epifanío Zúñiga #2578, Col. Las Luisas</span></span>
+  </div>
+</div>
+
+<main class="contenedor">
+
+  <!-- =========================================================
+       MENÚ DE TAMALES
+       ========================================================= -->
+  <section class="seccion">
+    <h2 class="seccion__titulo"><span>🫔 Sabores disponibles</span><span class="linea"></span></h2>
+    <p class="seccion__subtitulo">Todos los tamales tienen un costo de <strong>$17</strong> cada uno.</p>
+    <div class="menu" id="menu-tamales"><!-- tarjetas generadas por JS --></div>
+  </section>
+
+  <!-- =========================================================
+       RESUMEN DEL PEDIDO
+       ========================================================= -->
+  <section class="seccion">
+    <h2 class="seccion__titulo"><span>🧾 Tu pedido</span><span class="linea"></span></h2>
+    <div class="resumen" id="resumen-pedido">
+      <p class="resumen__vacio">Aún no has agregado tamales. ¡Elige tus favoritos arriba!</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DATOS DEL CLIENTE
+       ========================================================= -->
+  <section class="seccion">
+    <h2 class="seccion__titulo"><span>📋 Tus datos</span><span class="linea"></span></h2>
+    <form class="formulario" id="form-cliente">
+      <div class="campo">
+        <label for="cliente-nombre">Nombre *</label>
+        <input type="text" id="cliente-nombre" placeholder="Ej. Ana Pérez" required />
+      </div>
+      <div class="campo">
+        <label for="cliente-telefono">Teléfono *</label>
+        <input type="tel" id="cliente-telefono" placeholder="Ej. 55 1234 5678" required />
+      </div>
+      <div class="campo">
+        <label for="cliente-direccion">Dirección de entrega *</label>
+        <textarea id="cliente-direccion" rows="2" placeholder="Calle, número, colonia, referencias..." required></textarea>
+      </div>
+      <div class="campo">
+        <label for="cliente-comentarios">Comentarios o pedidos especiales</label>
+        <textarea id="cliente-comentarios" rows="2" placeholder="Ej. Sin picante, entregar después de las 5 pm..."></textarea>
+      </div>
+      <p class="formulario__nota">* Datos necesarios para poder entregar tu pedido. Recuerda: el reparto es únicamente los viernes.</p>
+    </form>
+  </section>
+
+  <button class="btn-whatsapp" id="btn-whatsapp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.61 1.902 6.478L4 29l7.72-1.874A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3Zm0 21.6a9.55 9.55 0 0 1-4.87-1.33l-.35-.207-4.58 1.112 1.127-4.462-.228-.365A9.56 9.56 0 1 1 16.001 24.6Zm5.24-7.166c-.287-.144-1.698-.838-1.962-.934-.264-.096-.456-.144-.648.144-.192.288-.744.934-.912 1.126-.168.192-.336.216-.623.072-.288-.144-1.216-.448-2.317-1.43-.856-.763-1.434-1.706-1.602-1.994-.168-.288-.018-.443.126-.587.13-.129.288-.336.432-.504.144-.168.192-.288.288-.48.096-.192.048-.36-.024-.504-.072-.144-.648-1.562-.888-2.14-.234-.563-.472-.487-.648-.496l-.552-.01c-.192 0-.504.072-.768.36-.264.288-1.008.984-1.008 2.4s1.032 2.784 1.176 2.976c.144.192 2.03 3.098 4.918 4.344.687.297 1.222.474 1.64.606.689.219 1.316.188 1.812.114.553-.083 1.698-.694 1.938-1.365.24-.67.24-1.245.168-1.365-.072-.12-.264-.192-.552-.336Z"/>
+    </svg>
+    <span>Enviar pedido por WhatsApp</span>
+  </button>
+
+  <footer class="pie">
+    <p><strong id="pie-nombre-negocio">Tamales Gurmet Luisa y Mario</strong><br />
+    📍 <span id="pie-direccion">Calle Epifanío Zúñiga #2578, Col. Las Luisas</span><br />
+    🚚 Reparto únicamente los viernes</p>
+    <p class="pie__firma">Desarrollado por Ing. Luis Angel Diaz Bernal</p>
+  </footer>
+
+</main>
+
+<!-- =========================================================
+     BARRA FLOTANTE — total y acceso rápido al pedido
+     ========================================================= -->
+<div class="barra-flotante" id="barra-flotante">
+  <div class="barra-flotante__info">
+    <span class="barra-flotante__cantidad" id="barra-cantidad">0 tamales</span>
+    <span class="barra-flotante__total" id="barra-total">$0</span>
+  </div>
+  <button class="barra-flotante__btn" id="barra-btn-ver">Ver pedido</button>
+</div>
+
+<script>
+/* =========================================================
+   Tamales Gurmet — lógica de catálogo, carrito y WhatsApp
+   ========================================================= */
+
+// Número de WhatsApp del negocio en formato internacional sin signos,
+// ej. México: 521 + 10 dígitos. EDITAR antes de publicar.
+const NUMERO_WHATSAPP = "5218715788923";
+
+// Días de reparto — se muestran en la barra de información y en el mensaje.
+const DIAS_REPARTO = "Únicamente los viernes";
+
+// Catálogo de tamales — editable: agrega, quita o cambia nombre/precio/badge.
+// "personalizable: true" agrega un campo de texto en la tarjeta para que el
+// cliente escriba el sabor, ingredientes o solicitud (ej. Tamal especial).
+const TAMALES = [
+  { id: "verde", nombre: "Tamal verde", plural: "Tamales verdes", precio: 17, badge: "🟢" },
+  { id: "rojo", nombre: "Tamal rojo", plural: "Tamales rojos", precio: 17, badge: "🔴" },
+  { id: "rajas", nombre: "Tamal de rajas", plural: "Tamales de rajas", precio: 17, badge: "🌶️" },
+  { id: "molcajete", nombre: "Tamal molcajete con queso", plural: "Tamales molcajete con queso", precio: 17, badge: "🫔" },
+  { id: "especial", nombre: "Tamal especial", plural: "Tamales especiales", precio: 17, badge: "⭐", personalizable: true },
+];
+
+const carrito = {}; // { id: cantidad }
+const descripciones = {}; // { id: texto } — solo para tamales personalizables
+
+const formatoMoneda = (valor) =>
+  "$" + valor.toLocaleString("es-MX", { minimumFractionDigits: 0 });
+
+function crearBanderitas() {
+  const tira = document.getElementById("tira-banderitas");
+  const total = 14;
+  for (let i = 0; i < total; i++) {
+    const bandera = document.createElement("div");
+    bandera.className = "bandera";
+    tira.appendChild(bandera);
+  }
+}
+
+function crearTarjetas() {
+  const contenedor = document.getElementById("menu-tamales");
+  TAMALES.forEach((tamal) => {
+    carrito[tamal.id] = 0;
+    if (tamal.personalizable) descripciones[tamal.id] = "";
+
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta" + (tamal.personalizable ? " tarjeta--especial" : "");
+    tarjeta.id = `tarjeta-${tamal.id}`;
+
+    tarjeta.innerHTML = `
+      <div class="tarjeta__img">🫔</div>
+      <div class="tarjeta__nombre"><span class="tarjeta__badge">${tamal.badge}</span>${tamal.nombre}</div>
+      <div class="tarjeta__precio">${formatoMoneda(tamal.precio)}</div>
+      <div class="contador">
+        <button class="contador__btn contador__btn--restar" aria-label="Quitar ${tamal.nombre}">−</button>
+        <span class="contador__valor" id="valor-${tamal.id}">0</span>
+        <button class="contador__btn contador__btn--sumar" aria-label="Agregar ${tamal.nombre}">+</button>
+      </div>
+      ${tamal.personalizable ? `<textarea class="tarjeta__descripcion" id="descripcion-${tamal.id}" rows="2" placeholder="Escribe el sabor, ingredientes o tu solicitud..."></textarea>` : ""}
+    `;
+
+    const [btnRestar, btnSumar] = tarjeta.querySelectorAll(".contador__btn");
+    btnRestar.addEventListener("click", () => cambiarCantidad(tamal.id, -1));
+    btnSumar.addEventListener("click", () => cambiarCantidad(tamal.id, 1));
+
+    if (tamal.personalizable) {
+      const textarea = tarjeta.querySelector(`#descripcion-${tamal.id}`);
+      textarea.addEventListener("input", () => {
+        descripciones[tamal.id] = textarea.value.trim();
+        actualizarResumen();
+      });
+    }
+
+    contenedor.appendChild(tarjeta);
+  });
+}
+
+function cambiarCantidad(id, delta) {
+  const nuevaCantidad = Math.max(0, carrito[id] + delta);
+  carrito[id] = nuevaCantidad;
+  document.getElementById(`valor-${id}`).textContent = nuevaCantidad;
+  document
+    .getElementById(`tarjeta-${id}`)
+    .classList.toggle("tarjeta--activa", nuevaCantidad > 0);
+  actualizarResumen();
+}
+
+function actualizarResumen() {
+  const contenedor = document.getElementById("resumen-pedido");
+  const barra = document.getElementById("barra-flotante");
+  const barraCantidad = document.getElementById("barra-cantidad");
+  const barraTotal = document.getElementById("barra-total");
+
+  const seleccionados = TAMALES.filter((t) => carrito[t.id] > 0);
+  let total = 0;
+  let totalPiezas = 0;
+
+  if (seleccionados.length === 0) {
+    contenedor.innerHTML =
+      '<p class="resumen__vacio">Aún no has agregado tamales. ¡Elige tus favoritos arriba!</p>';
+    barra.classList.remove("barra-flotante--visible");
+    return;
+  }
+
+  let filas = "";
+  seleccionados.forEach((t) => {
+    const cantidad = carrito[t.id];
+    const subtotal = cantidad * t.precio;
+    total += subtotal;
+    totalPiezas += cantidad;
+    const detalle = t.personalizable && descripciones[t.id]
+      ? `${cantidad} x ${formatoMoneda(t.precio)} — "${descripciones[t.id]}"`
+      : `${cantidad} x ${formatoMoneda(t.precio)}`;
+    filas += `
+      <div class="resumen__item">
+        <div>
+          <div class="resumen__item-nombre">${t.badge} ${t.nombre}</div>
+          <div class="resumen__item-detalle">${detalle}</div>
+        </div>
+        <div class="resumen__item-subtotal">${formatoMoneda(subtotal)}</div>
+      </div>
+    `;
+  });
+
+  filas += `<div class="resumen__total"><span>Total</span><span>${formatoMoneda(total)}</span></div>`;
+  contenedor.innerHTML = filas;
+
+  barra.classList.add("barra-flotante--visible");
+  barraCantidad.textContent = `${totalPiezas} tamal${totalPiezas === 1 ? "" : "es"}`;
+  barraTotal.textContent = formatoMoneda(total);
+}
+
+function construirMensajeWhatsApp() {
+  const seleccionados = TAMALES.filter((t) => carrito[t.id] > 0);
+  let total = 0;
+  let lineas = "Hola, quiero realizar un pedido:\n\n";
+
+  seleccionados.forEach((t) => {
+    const cantidad = carrito[t.id];
+    const subtotal = cantidad * t.precio;
+    total += subtotal;
+    const nombreLinea = cantidad > 1 ? t.plural : t.nombre;
+    const descripcion = t.personalizable && descripciones[t.id] ? ` (${descripciones[t.id]})` : "";
+    lineas += `${t.badge} ${cantidad} ${nombreLinea}${descripcion} — ${formatoMoneda(subtotal)}\n`;
+  });
+
+  lineas += `\nTotal: ${formatoMoneda(total)}\n`;
+
+  const nombre = document.getElementById("cliente-nombre").value.trim();
+  const telefono = document.getElementById("cliente-telefono").value.trim();
+  const direccion = document.getElementById("cliente-direccion").value.trim();
+  const comentarios = document.getElementById("cliente-comentarios").value.trim();
+
+  lineas += "\n--- Datos del cliente ---\n";
+  lineas += `Nombre: ${nombre}\n`;
+  lineas += `Teléfono: ${telefono}\n`;
+  lineas += `Dirección de entrega: ${direccion}\n`;
+  if (comentarios) lineas += `Comentarios: ${comentarios}\n`;
+
+  lineas += "\n--- Información de servicio ---\n";
+  lineas += `🚚 Reparto: ${DIAS_REPARTO}\n`;
+
+  lineas += "\n¡Gracias!";
+  return lineas;
+}
+
+function enviarPorWhatsApp() {
+  const totalTamales = TAMALES.reduce((suma, t) => suma + carrito[t.id], 0);
+  if (totalTamales === 0) {
+    alert("Agrega al menos un tamal a tu pedido antes de enviarlo.");
+    return;
+  }
+
+  const tamalEspecial = TAMALES.find((t) => t.personalizable);
+  if (tamalEspecial && carrito[tamalEspecial.id] > 0 && !descripciones[tamalEspecial.id]) {
+    alert(`Describe el sabor, ingredientes o solicitud para tu ${tamalEspecial.nombre.toLowerCase()}.`);
+    document.getElementById(`descripcion-${tamalEspecial.id}`).focus();
+    return;
+  }
+
+  const nombre = document.getElementById("cliente-nombre");
+  const telefono = document.getElementById("cliente-telefono");
+  const direccion = document.getElementById("cliente-direccion");
+
+  if (!nombre.value.trim()) {
+    alert("Escribe tu nombre para completar el pedido.");
+    nombre.focus();
+    return;
+  }
+  if (!telefono.value.trim()) {
+    alert("Escribe tu teléfono para completar el pedido.");
+    telefono.focus();
+    return;
+  }
+  if (!direccion.value.trim()) {
+    alert("Escribe tu dirección de entrega para completar el pedido.");
+    direccion.focus();
+    return;
+  }
+
+  const mensaje = construirMensajeWhatsApp();
+  const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, "_blank");
+}
+
+function inicializar() {
+  crearBanderitas();
+  crearTarjetas();
+  actualizarResumen();
+
+  document.getElementById("btn-whatsapp").addEventListener("click", enviarPorWhatsApp);
+  document.getElementById("barra-btn-ver").addEventListener("click", () => {
+    document.getElementById("resumen-pedido").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", inicializar);
+
+</script>
+</body>
+</html>
